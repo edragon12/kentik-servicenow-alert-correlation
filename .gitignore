@@ -1,0 +1,23 @@
+# Local settings and secrets
+.env
+.env.*
+*.local
+.netrc
+*.pem
+*.key
+
+# Output
+*.log
+*.zip
+response*.json
+
+# Tooling
+__pycache__/
+node_modules/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

@@ -1,0 +1,33 @@
+{
+  "records": [
+    {{- range $i, $e := .Events }}
+    {{- $d := $e.Details }}
+    {{- $labels := "" }}{{ if $d.Has "DeviceLabels" }}{{ $labels = printf "%v" ($d.GetValue "DeviceLabels") }}{{ end }}
+    {{- $headend := "" }}{{ $tier := "" }}
+    {{- range (split $labels ",") }}
+      {{- $l := trimSpace . }}
+      {{- if ge (len $l) 8 }}{{ if eq (slice $l 0 8) "headend:" }}{{ $headend = slice $l 8 }}{{ end }}{{ end }}
+      {{- if ge (len $l) 5 }}{{ if eq (slice $l 0 5) "tier:" }}{{ $tier = slice $l 5 }}{{ end }}{{ end }}
+    {{- end }}
+    {{- $node := "kentik-test" }}{{ if $d.Has "DeviceName" }}{{ $node = printf "%v" ($d.GetValue "DeviceName") }}{{ end }}
+    {{- $policy := $e.GroupName }}{{ if $d.Has "AlarmPolicyName" }}{{ $policy = printf "%v" ($d.GetValue "AlarmPolicyName") }}{{ end }}
+    {{- $key := printf "%s-%s" $node $policy }}{{ if $d.Has "AlarmID" }}{{ $key = printf "%v" ($d.GetValue "AlarmID") }}{{ end }}
+    {{- $s := printf "%v" ($d.GetValue "AlarmSeverity") }}
+    {{- $sev := "4" }}
+    {{- if not $e.IsActive }}{{ $sev = "0" }}
+    {{- else if eq $s "critical" }}{{ $sev = "1" }}
+    {{- else if or (eq $s "severe") (eq $s "major") }}{{ $sev = "2" }}
+    {{- else if eq $s "minor" }}{{ $sev = "3" }}{{ end }}
+    {{- $info := printf "{\"headend\":%s,\"tier\":%s,\"kentik_labels\":%s}" (toJSON $headend) (toJSON $tier) (toJSON $labels) }}
+    {{ join $i }}{
+      "source": "Kentik",
+      "node": {{ toJSON $node }},
+      "type": {{ toJSON $policy }},
+      "severity": "{{ $sev }}",
+      "message_key": {{ toJSON $key }},
+      "description": {{ toJSON (printf "%s on %s" $e.Description $node) }},
+      "additional_info": {{ toJSON $info }}
+    }
+    {{- end }}
+  ]
+}

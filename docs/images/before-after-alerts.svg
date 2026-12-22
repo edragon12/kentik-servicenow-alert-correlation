@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" font-family="DejaVu Sans, Arial, sans-serif">
+  <rect x="2" y="2" width="1196" height="716" rx="14" fill="#ffffff" stroke="#8a94a6" stroke-width="3"/>
+  <rect x="24" y="20" width="480" height="40" rx="8" fill="#b45309"/>
+  <text x="264" y="47" font-size="22" font-weight="bold" fill="#ffffff" text-anchor="middle">ILLUSTRATION, NOT A SCREENSHOT</text>
+  <text x="1176" y="47" font-size="20" fill="#374151" text-anchor="end">ServiceNow Event Management: alert list (example)</text>
+
+  <!-- BEFORE panel -->
+  <rect x="24" y="84" width="560" height="560" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="304" y="124" font-size="28" font-weight="bold" fill="#111827" text-anchor="middle">Before: no grouping</text>
+  <text x="304" y="154" font-size="19" fill="#374151" text-anchor="middle">3 separate alerts, one per device</text>
+  <g font-size="19">
+    <rect x="48" y="180" width="512" height="44" rx="6" fill="#e2e8f0"/>
+    <text x="64" y="209" font-weight="bold" fill="#111827">Number</text>
+    <text x="210" y="209" font-weight="bold" fill="#111827">Node</text>
+    <text x="420" y="209" font-weight="bold" fill="#111827">Type</text>
+  </g>
+  <g font-size="19" fill="#111827">
+    <rect x="48" y="232" width="512" height="56" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="64" y="267">Alert0000001</text><text x="210" y="267">edge-rtr-01</text><text x="420" y="267">Are you Down</text>
+    <rect x="48" y="288" width="512" height="56" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="64" y="323">Alert0000002</text><text x="210" y="323">access-ap-01</text><text x="420" y="323">Are you Down</text>
+    <rect x="48" y="344" width="512" height="56" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="64" y="379">Alert0000003</text><text x="210" y="379">core-sw-01</text><text x="420" y="379">Are you Down</text>
+  </g>
+  <text x="304" y="460" font-size="20" fill="#374151" text-anchor="middle">An operator sees three problems</text>
+  <text x="304" y="490" font-size="20" fill="#374151" text-anchor="middle">and has to work out that they</text>
+  <text x="304" y="520" font-size="20" fill="#374151" text-anchor="middle">come from one head-end outage.</text>
+
+  <!-- AFTER panel -->
+  <rect x="616" y="84" width="560" height="560" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="896" y="124" font-size="28" font-weight="bold" fill="#111827" text-anchor="middle">After: grouped by the rule</text>
+  <text x="896" y="154" font-size="19" fill="#374151" text-anchor="middle">1 primary alert, 2 secondary alerts under it</text>
+  <g font-size="19">
+    <rect x="640" y="180" width="512" height="44" rx="6" fill="#e2e8f0"/>
+    <text x="656" y="209" font-weight="bold" fill="#111827">Number</text>
+    <text x="802" y="209" font-weight="bold" fill="#111827">Node</text>
+    <text x="1012" y="209" font-weight="bold" fill="#111827">Type</text>
+  </g>
+  <g font-size="19" fill="#111827">
+    <rect x="640" y="232" width="512" height="56" fill="#dbeafe" stroke="#93c5fd"/>
+    <text x="700" y="267" font-weight="bold">Alert0000003</text><text x="860" y="267" font-weight="bold">core-sw-01</text><text x="1012" y="267">Are you Down</text>
+    <path d="M666 252 l16 10 l-16 10 z" fill="#1d4ed8"/>
+    <rect x="640" y="288" width="512" height="56" fill="#ffffff" stroke="#e2e8f0"/>
+    <path d="M676 288 v28 h22" fill="none" stroke="#6b7280" stroke-width="3"/>
+    <text x="712" y="323">Alert0000001</text><text x="860" y="323">edge-rtr-01</text><text x="1012" y="323">Are you Down</text>
+    <rect x="640" y="344" width="512" height="56" fill="#ffffff" stroke="#e2e8f0"/>
+    <path d="M676 344 v28 h22" fill="none" stroke="#6b7280" stroke-width="3"/>
+    <text x="712" y="379">Alert0000002</text><text x="860" y="379">access-ap-01</text><text x="1012" y="379">Are you Down</text>
+  </g>
+  <g font-size="19">
+    <rect x="656" y="416" width="110" height="32" rx="16" fill="#1d4ed8"/><text x="711" y="439" fill="#ffffff" text-anchor="middle" font-weight="bold">Primary</text>
+    <rect x="656" y="458" width="130" height="32" rx="16" fill="#475569"/><text x="721" y="481" fill="#ffffff" text-anchor="middle" font-weight="bold">Secondary</text>
+    <text x="800" y="481" fill="#374151">Secondary alerts sit under the primary</text>
+  </g>
+  <text x="896" y="540" font-size="20" fill="#374151" text-anchor="middle">The default alert list hides secondary alerts.</text>
+  <text x="896" y="570" font-size="20" fill="#374151" text-anchor="middle">Expand the primary row (arrow) to see them.</text>
+  <text x="896" y="610" font-size="18" fill="#6b7280" text-anchor="middle">Layout and column names vary by release and view.</text>
+
+  <text x="600" y="690" font-size="19" fill="#374151" text-anchor="middle">Example names and alert numbers only.</text>
+</svg>
